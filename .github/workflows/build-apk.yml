@@ -11,6 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Ekstrak zip proyek (jika ada)
+        run: |
+          for z in *.zip; do
+            [ -f "$z" ] && unzip -oq "$z"
+          done || true
+
       - name: Cari folder proyek Gradle
         id: find
         run: |
